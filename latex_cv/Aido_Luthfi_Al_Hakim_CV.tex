@@ -1,0 +1,156 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=0.7in]{geometry}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{parskip}
+\setlist[itemize]{topsep=1pt, itemsep=1pt, parsep=1pt}
+\pagestyle{empty}
+
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{4pt}
+\setlist[itemize]{leftmargin=*,noitemsep,topsep=2pt}
+\setlength{\parskip}{2pt}
+
+\begin{document}
+\begin{center}
+{\LARGE \textbf{Aido Luthfi Al Hakim}}\\
+{\hypersetup{urlcolor=black}\href{mailto:luthfiaido123@gmail.com}{luthfiaido123@gmail.com}  $|$  
+\href{https://wa.me/6281259292786}{+62-812-5929-2786}  $|$  
+\href{https://github.com/luthfai}{github.com/luthfai}  $|$  
+\href{https://linkedin.com/in/luthfiaido}{linkedin.com/in/luthfiaido}}
+\end{center}
+
+\section*{Summary}
+AI/Computer Vision engineer focused on building real-world systems: pose estimation for humanoid robots, quality inspection pipelines, and IoT/embedded integrations. Experienced in PyTorch, OpenCV, ROS2, and Jetson/TensorRT deployment. Skilled in dataset curation, error triage, and converting noisy model outputs into stable, auditable decisions. Eager to contribute to teams developing applied vision and robotics solutions.
+
+\textbf{State Polytechnic of Malang --- Informatics Engineering (GPA: 3.91/4.00)} 
+\hfill Aug 2021 -- Jul 2025\\
+Thesis: ``Implementation of Pose Estimation for Modeling Traditional Indonesian Dance Movements on a Humanoid Dancing Robot''
+{ \href{https://drive.google.com/file/d/1-2cnwKPTdwRKqHhU8vyL2xWumLuyjnQ0/view?usp=sharing}{[transcript]}}
+
+\textbf{Hanyang University ERICA (Exchange) --- Computer Science (GPA: 4.17/4.50)} 
+\hfill Sep 2024 -- Dec 2024\\
+Coursework: Embedded Software Design; Introduction to Image Processing; Robot Vision System; Survival Korean
+{ \href{https://drive.google.com/file/d/1M-5bdsmEm50L1IpkQ2Ve2Z8knm7wA_L7/view?usp=sharing}{[transcript]}}
+
+
+\section*{Experience}
+\textbf{Advisor Lauren (Dolfin) --- Data Engineer \& Machine Learning Intern (Hybrid)} \hfill Dec 2024 -- Aug 2025
+\begin{itemize}
+  \item \textbf{Nearthlab (Computer Vision QA):} Evaluated YOLO and InternLV3 detectors for wind turbine root/tip completeness verification; benchmarked precision/recall, analyzed failure cases, and refined thresholds + data-quality rules for edge deployment.
+  \item Performed image-quality labeling for {flare, non-focus, backlight}, and annotated {bounding boxes for blade root/tip} to support detector retraining and dataset expansion.
+  \item Automated the CV QA workflow by parsing API results, surfacing FP/FN cases, and reorganizing turbine images into structured failure categories to accelerate relabeling.
+  \item Built Python-based evaluation pipelines (Pandas/OpenCV) to generate confusion matrices, error buckets, and audit reports—improving experiment reproducibility and dataset hygiene.
+  \item Diagnosed mislabeled ground truth in a production dataset; coordinated a temporary training freeze, drafted a correction plan, and rebuilt the evaluation sheet for stakeholders.
+  \item \textbf{Dolfin (Stock Market Data Engineering):} Scraped and collected large-scale Korean stock market data (prices, fundamentals, news); cleaned, normalized, and packaged them as ML-ready features for Dolfin’s stock-advisor AI.
+  \item Built an automated daily ETL pipeline (scheduled Python scripts → preprocess → upload to Google Cloud Storage) for continuous ingestion, versioning, and archival.
+\end{itemize}
+
+
+
+
+\textbf{Polinema Robotics — Team Lead / Software Developer} \hfill Nov 2022 -- Aug 2024  
+\begin{itemize}
+  \item \textbf{ABU Robocon (Computer Vision \& Controls):}  
+        Developed perception pipeline with custom-trained YOLOv8, optimized for Jetson Xavier (TensorRT).  
+        Implemented fused LiDAR-camera target tracking for reliable localization.  
+        Worked on x-drive kinematics, tuning PID gains, and integrating detection results into autonomous scoring behavior.
+        
+  \item \textbf{Autonomous Underwater Robot (Team Lead - CV/Systems):}  
+        Architected full compute + sensor stack for the AUV (Jetson Nano, IMU).  
+        Deployed YOLO + TensorRT with multi-precision benchmarking to meet real-time constraints underwater.  
+        Built a hardware-aware testing pipeline (latency budget, thermal limits, underwater visibility stress-tests).  
+        Coordinated cross-team integration between mechanical, electrical, and software roles.
+
+  \item \textbf{Traditional Dance Humanoid Robot (Motion \& Perception Dev):}  
+        Developed synchronized motion playback for two Robotis OP3 robots using pose retargeting principles.  
+        Mapped human pose-robot joint space and assisted ToF-based environment interaction.  
+        Contributed to system debugging, choreography timing, and fine-tuning joint limits for smoothness.  
+        Supported the team that advanced as a finalist in KRSTI 2023.
+\end{itemize}
+
+
+\textbf{Bangkit Academy (Google, GoTo, Traveloka) --- Machine Learning Cohort} \hfill Feb 2024 -- Jul 2024
+\begin{itemize}
+  \item Completed an intensive 900-hour curriculum in Data Analysis, Machine Learning, Deep Learning, and MLOps, designed in collaboration with Google and industry partners.
+  \item Strengthened Python ML workflow using TensorFlow/Keras, covering model training, evaluation, and deployment workflow using industry-aligned best practices.
+  \item {Capstone (AlifLam Arabic Handwriting App):} Contributed to the ML component — collected and labeled handwriting datasets, built preprocessing pipelines, trained CNN-based classification models, and packaged the solution for mobile deployment.
+  \item Collaborated with cross-track teammates (Mobile, Cloud) to integrate the ML model into a production-ready application with Firebase backend.
+  \item Enhanced soft skills through Bangkit’s structured English communication and career readiness program, alongside mentorship from Google and partner companies.
+\end{itemize}
+
+
+\section*{Selected Projects}
+\href{https://docs.google.com/presentation/d/1Lt3-Ua4bmuHTlXxpJk7haEtxyKycuXOwTQTIEWRWCO0/edit?usp=sharing}{[Project Portfolio]}
+
+\textbf{QC Vision API for Wind Turbine Inspection (Nearthlab ft. Dolfin)} \hfill 2025
+\begin{itemize}
+  \item Built a production-oriented API pipeline to evaluate turbine inspection images for quality issues (backlight, flare, blur, and exposure imbalance) using a ViT\_Base\_Patch16\_224.AugReg\_In21k model.
+  \item Curated and labeled multiple datasets combining Nearthlab’s drone imagery and Dolfin’s QC datasets; achieved \textbf{93\% accuracy for backlight} and \textbf{84\% for flare} during A/B evaluation.
+  \item Engineered root–tip completeness checks to detect cropped or partially missing turbine regions, improving early rejection of invalid inspection frames.
+  \item Automated dataset triage: grouped FP/FN samples, computed confusion metrics, generated per-class error summaries, and exported structured QC reports to accelerate relabeling cycles.
+  \item Improved robustness of the inspection workflow by building reproducible scripts for preprocessing, augmentation experiments, and experiment logging.
+\end{itemize}
+
+\textbf{Pose Estimation for Humanoid Motion (Thesis)} \hfill 2024 -- 2025
+\begin{itemize}
+  \item Applied DeciWatch temporal refinement on AIST++ pose sequences to smooth jittery 3D motions, significantly improving continuity for fast-paced dance movements.
+  \item Implemented forward and inverse kinematics for the Robotis OP3 humanoid in Python, enabling motion translation from human poses to robot joint commands.
+  \item Designed a complete pipeline: raw dance video $\rightarrow$ 3D pose estimation $\rightarrow$ smoothing $\rightarrow$ FK/IK mapping $\rightarrow$ executable robot motion file.
+  \item Validated motion outputs through trajectory visualization, joint limit checks, and synchronized playback on physical OP3 hardware.
+  \item Optimized pose-to-robot mapping to maintain motion fidelity while respecting OP3’s kinematic and actuation constraints.
+\end{itemize}
+
+\textbf{Autonomous Driving Unity Simulator + ROS2 — (Final Project)} \hfill 2024
+\begin{itemize}
+  \item Developed a perception stack with CNN-based roadmark/roadsign classifiers and YOLO-based detection for traffic lights, vehicles, and obstacles; integrated OpenCV preprocessing (thresholding, ROI crop, filtering).
+  \item Constructed a ROS 2 node graph: camera input $\rightarrow$ detection $\rightarrow$ state machine $\rightarrow$ control, including custom message definitions and launch files.
+  \item Implemented decision logic for traffic-light handling, obstacle avoidance, and lane-state transitions within a closed-loop simulation environment.
+  \item Designed PID controllers for throttle, brake, and steering, achieving smooth lane-keeping and stable convergence under varying speeds and lighting conditions.
+  \item Conducted system-level testing in Unity, validating latency, detection consistency, and controller responsiveness across different driving scenarios.
+\end{itemize}
+
+
+% \textbf{Greenhouse IoT Monitoring \& Control System (Polbangtan Malang)} \hfill 2023
+% \begin{itemize}
+%   \item Built a full IoT monitoring and automation system for two greenhouses at Polbangtan Malang, integrating sensor networks, cloud backend, and mobile app UI.
+%   \item Developed a Flutter application connected to Firebase Realtime Database for live data visualization, device control, and greenhouse management.
+%   \item Deployed ESP32-based sensor nodes measuring temperature, humidity, soil moisture, TDS, pH, and water level; implemented actuator control (watering, ventilation, valves, lamps, pumps).
+%   \item Designed a modular control architecture enabling per-greenhouse configuration and automated responses based on threshold logic and environmental state.
+% \end{itemize}
+
+\section*{Publications \& Presentations}
+\begin{itemize}
+  \item{Pose to Robot Motion for Indonesian Traditional Dance on ROBOTIS-OP3: A Practical Pipeline with Three-Dimensional Pose, Temporal Refinement, and Lightweight Inverse Kinematics,} \textit{ICTS 2025 -  15th International Conference on Information, Communication Technology and System}. Presented Nov 2025. \href{https://doi.org/10.1109/ICTS67612.2025.11369517}{[IEEE]}
+\end{itemize}
+
+\section*{Certifications, Languages, and Awards}
+\textbf{Certifications:}
+\begin{itemize}
+    \item Bangkit (ML Cohort) led by Google, Goto, and Traveloka (2024) \href{https://drive.google.com/file/d/1ouFPwIhvTozEl46dikQK-kwzXz6Yvap-/view?usp=drive_link}{[cert]} \href{https://drive.google.com/file/d/1l2j6VYU5PVTYU9hFMMaF7T7JF7tSXvoX/view?usp=drive_link}{[transcript]}
+    \item TensorFlow Developer Specialization — DeepLearning.AI (2024) \href{https://www.coursera.org/account/accomplishments/specialization/AG4ZLMJFQDYE}{[cert]}
+    \item Machine Learning Specialization — DeepLearning.AI \& Stanford (2024) \href{https://www.coursera.org/account/accomplishments/specialization/56GDS6NZRJXQ}{[cert]}
+    \item Mathematics for ML \& Data Science — DeepLearning.AI (2024) \href{https://www.coursera.org/account/accomplishments/specialization/MUQCCN9MHD2F}{[cert]}
+    \item TensorFlow Advanced Techniques — DeepLearning.AI (2024) \href{https://www.coursera.org/account/accomplishments/specialization/2CKLGH3569HN}{[cert]}
+    \item Google Data Analytics Certificates (5-course series, 2024) \href{https://www.coursera.org/account/accomplishments/verify/UGN6YF7LELLT}{[cert]} \href{https://www.coursera.org/account/accomplishments/verify/MJS4UBH88GVX}{[cert]} \href{https://www.coursera.org/account/accomplishments/verify/YJ6W8A9MRVG5}{[cert]} \href{https://www.coursera.org/account/accomplishments/verify/VS5GTVYEBM2R}{[cert]} \href{https://www.coursera.org/account/accomplishments/verify/B7H8UAD4RBFY}{[cert]}
+    \item Dicoding: Data Analysis with Python \& ML for Beginners (2023–2024) \href{https://www.dicoding.com/certificates/2VX3ODVQ4ZYQ}{[cert]} \href{https://www.dicoding.com/certificates/81P27DYJYZOY}{[cert]}
+\end{itemize}
+\textbf{Languages:} English (TOEIC 830) \href{https://drive.google.com/file/d/1zpsH6vGl-4EpreN1-oM0M3ttBqFUzHyO/view?usp=sharing}{[cert]}, Indonesian (native)\\
+\textbf{Honors \& Awards:} 
+IISMA 2024 Awardee (Hanyang ERICA) 
+\href{https://drive.google.com/file/d/1HI1d43Y7YRc9g-BQzkeZou1pF2lMiG-K/view?usp=drive_link}{[cert]},\;
+MEC Gold Medal 2024 
+\href{https://drive.google.com/file/d/175Hh8cV9Fg0v27RlctOXLcQMMkVezlen/view?usp=drive_link}{[cert]},\;
+KRSTI Finalist 2023 
+\href{https://drive.google.com/file/d/1e2_vPsiaisy3C7B1DBWYhYm9nyC2o5x6/view?usp=drive_link}{[cert]}
+
+\end{document}
+
+
