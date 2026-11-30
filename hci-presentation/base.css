@@ -1,0 +1,42 @@
+/* Engine-required layout. theme.css (agent-written) goes after this file. */
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+.deck { position: relative; width: 100vw; height: 100vh; }
+.slide {
+  position: absolute; left: 50%; top: 50%;
+  width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  visibility: hidden; opacity: 0; transition: opacity 300ms;
+}
+.slide.active { visibility: visible; opacity: 1; }
+
+/* step elements: hidden until shown; theme.css may override the motion */
+[data-step], [data-until] { opacity: 0; transition: opacity var(--dur, 400ms) var(--ease, ease); }
+[data-step].shown, [data-until].shown { opacity: 1; }
+
+.notes { display: none; }
+body.show-notes .slide.active .notes {
+  display: block; position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 24px 48px; background: rgba(0,0,0,.85); color: #fff; font: 28px/1.4 sans-serif;
+}
+body.blackout .slide { visibility: hidden !important; }
+.placeholder { color: #d00; outline: 3px dashed #d00; }
+
+/* test mode: harness finishes animations itself */
+/* export mode: every slide is one PDF page at its final step */
+@page { size: 1920px 1080px; margin: 0; }
+html.export, html.export body { height: auto; overflow: visible; background: none; }
+html.export .deck { width: auto; height: auto; }
+html.export .slide {
+  position: relative; left: 0; top: 0; transform: none;
+  visibility: visible; opacity: 1; break-after: page; page-break-after: always;
+}
+html.export *, html.export *::before, html.export *::after { transition: none !important; animation: none !important; }
+html.export .notes { display: none !important; }
+
+/* evidence badges (theme.css may restyle; keep text + shape distinct, not color only) */
+.badge { display:inline-block; font: 600 20px/1 sans-serif; letter-spacing:.04em;
+  text-transform:uppercase; padding:6px 10px; border-radius:4px; vertical-align:middle; }
+.badge.doc  { background:#1f4e79; color:#fff; }                       /* solid  */
+.badge.prop { background:transparent; color:#8a4b00; border:2px dashed #8a4b00; } /* dashed */
+.badge.proj { background:transparent; color:#555; border:2px dotted #555; }      /* dotted */
+.source { font-size: 20px; opacity: .75; }

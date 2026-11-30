@@ -1,0 +1,242 @@
+/* ============ PDFM case deck — MMWR statistical-report design system ============
+   World: white ground, near-black ink, one institutional blue (#005a9c) used only
+   where the eye should go, hairline rules + 3px rules on tables/running head,
+   sharp corners only. Type: self-hosted Libre Franklin (variable 100-900); the
+   seven Greek/math glyphs (Δ → ↔ ∝ ≈ ≤ ≥) come from the tiny lf-supp / lf-propto
+   faces declared below, so rendering is offline and deterministic. */
+@font-face{ font-family:"Libre Franklin"; src:url("assets/fonts/libre-franklin-normal-latin.woff2") format("woff2"); font-weight:100 900; font-style:normal; font-display:block; }
+@font-face{ font-family:"Libre Franklin"; src:url("assets/fonts/lf-supp-400.woff2") format("woff2"); font-weight:100 650; font-style:normal; font-display:block; }
+@font-face{ font-family:"Libre Franklin"; src:url("assets/fonts/lf-supp-700.woff2") format("woff2"); font-weight:651 900; font-style:normal; font-display:block; }
+@font-face{ font-family:"Libre Franklin"; src:url("assets/fonts/lf-propto-400.woff2") format("woff2"); font-weight:100 650; font-style:normal; font-display:block; }
+@font-face{ font-family:"Libre Franklin"; src:url("assets/fonts/lf-propto-700.woff2") format("woff2"); font-weight:651 900; font-style:normal; font-display:block; }
+@font-face{ font-family:"Libre Franklin"; src:url("assets/fonts/libre-franklin-italic-400-latin.woff2") format("woff2"); font-weight:400; font-style:italic; font-display:block; }
+
+:root{
+  --bg:#ffffff; --card:#ffffff; --ink:#111111; --muted:#5a5a5a;
+  --line:#c9c9c9; --line-soft:#e4e2dd;
+  --accent:#005a9c; --accent-deep:#003a63; --accent-soft:#eaf2f8;
+  --doc:#1f4e79; --doc-soft:#eaf2f8;
+  --prop:#8a4b00; --prop-soft:#f7efe3;
+  --proj:#5a6472; --proj-soft:#eef0f2;
+  --bad:#b3261e; --good:#1e7e46;
+  --font:"Libre Franklin", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --dur-fast:250ms; --dur:450ms; --dur-slow:650ms; --ease:cubic-bezier(.2,.7,.2,1);
+}
+::selection{ background:var(--accent); color:#fff; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+
+.slide{
+  background:var(--bg);
+  padding:46px 72px 106px;
+  font-family:var(--font); color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+
+/* running head — the document frame, not an eyebrow */
+.runhead{
+  margin:-46px -72px 0; padding:20px 72px 14px;
+  display:flex; justify-content:space-between; align-items:baseline; gap:24px;
+  border-bottom:3px solid var(--accent);
+}
+.runhead .l{ font:700 28px/1.2 var(--font); letter-spacing:.08em; text-transform:uppercase; color:var(--accent); }
+.runhead .r{ font:600 28px/1.2 var(--font); color:var(--ink); white-space:nowrap; }
+
+h1.headline{
+  font-size:50px; line-height:1.13; font-weight:800; letter-spacing:-.01em;
+  margin:30px 0 26px; max-width:1720px;
+}
+.body{ min-height:0; }
+
+.src{ font-size:20px; color:var(--muted); margin-top:16px; line-height:1.4; }
+.footnote{ font-size:20px; color:var(--muted); }
+span.source{ white-space:nowrap; }
+.source{ opacity:1; }  /* base.css dims .source to .75 (~3.8:1); craft floor needs >=4.5:1 */
+
+.keepwith{ white-space:nowrap; }
+
+/* title-slide frontispiece */
+.front-title{ font-size:76px; line-height:1.08; font-weight:800; letter-spacing:-.02em; margin:34px 0 0; max-width:1728px; }
+.front-sub{ font-size:34px; line-height:1.42; margin:24px 0 0; max-width:1776px; color:var(--muted); }
+table.cover{ width:100%; border-collapse:collapse; margin-top:30px; }
+table.cover th{ font-size:28px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; text-align:left; padding:10px 16px; border-top:3px solid var(--ink); border-bottom:1px solid var(--ink); }
+table.cover td{ font-size:28px; padding:9px 16px; border-bottom:1px solid var(--line); vertical-align:top; }
+table.cover tr:last-child td{ border-bottom:none; }
+table.cover td.c{ font-weight:700; white-space:nowrap; }
+.cap{ font-size:20px; color:var(--muted); margin:10px 0 0; line-height:1.4; }
+.cap b{ color:var(--accent); font-weight:700; }
+.byline{
+  margin-top:30px; padding-top:14px; border-top:1px solid var(--ink);
+  display:flex; justify-content:space-between; align-items:baseline; gap:24px;
+  font-size:28px; line-height:1.3;
+}
+.byline b{ font-weight:800; }
+.front-meta{ margin:8px 0 0; text-align:right; font-size:20px; color:var(--muted); }
+
+/* footer / section tracker: five numbered hairline cells, active = inversion */
+.footer{ position:absolute; left:72px; right:72px; bottom:30px; display:flex; align-items:stretch; gap:24px; }
+.tracker{ flex:1; display:flex; }
+.tracker .cell{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:9px 10px; border:1px solid var(--line); border-left-width:0;
+  font:600 20px/1.2 var(--font); letter-spacing:.02em; color:var(--muted);
+}
+.tracker .cell:first-child{ border-left-width:1px; }
+.tracker .cell b{ font-weight:800; color:var(--accent); }
+.tracker .cell.on{ background:var(--accent); border-color:var(--accent); color:#fff; }
+.tracker .cell.on b{ color:#fff; }
+.pageno{ align-self:center; white-space:nowrap; font:600 20px/1.2 var(--font); color:var(--muted); }
+
+/* evidence badges — ruled seam labels: shape + color + text, never color alone.
+   (base.css gives .badge.doc a solid blue fill and 4px radius; each variant below
+   re-declares background/width/radius at equal-or-higher specificity, later in the cascade.) */
+.badge{
+  display:inline-block; font:600 20px/1.3 var(--font); letter-spacing:.08em; text-transform:uppercase;
+  padding:5px 12px; border:1.5px solid var(--doc); background:var(--bg); border-radius:0; vertical-align:middle;
+}
+.badge.doc{ background:var(--bg); color:var(--doc); border-color:var(--doc); border-width:1.5px; border-style:solid; border-radius:0; }
+.badge.prop{ background:var(--bg); color:var(--prop); border-color:var(--prop); border-width:1.5px; border-style:dashed; border-radius:0; }
+.badge.proj{ background:var(--bg); color:var(--proj); border-color:var(--proj); border-width:1.5px; border-style:dotted; border-radius:0; }
+.badge.source{ opacity:1; font-size:20px; }
+.badges{ display:flex; gap:10px; align-items:center; }
+
+/* ruled blocks (no cards, no rounding) */
+.card{ background:var(--card); border:0; border-top:2px solid var(--ink); padding:18px 24px; font-size:28px; line-height:1.4; }
+.card h2{ font-size:32px; margin:0 0 8px; font-weight:800; letter-spacing:-.01em; }
+.card .lead{ font-size:28px; color:var(--muted); margin:0 0 12px; line-height:1.32; }
+.card ul{ margin:0; padding-left:30px; }
+.card li{ font-size:28px; line-height:1.42; margin:9px 0; }
+.card li::marker{ color:var(--ink); }
+.chipgrid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+.chip{ background:var(--card); border:0; border-top:2px solid var(--ink); padding:16px 22px; }
+.chip h2{ font-size:30px; margin:0 0 6px; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
+.chip p{ font-size:28px; margin:0; line-height:1.32; }
+.strip{
+  background:var(--bg); border:0; border-top:3px solid var(--accent);
+  padding:16px 24px; margin-top:18px; font-size:28px; line-height:1.4;
+}
+
+/* tables — MMWR rules: 3px ink top rule, hairline rows, inversion highlight */
+.tablewrap{ background:transparent; border:0; border-radius:0; }
+table.data{ width:100%; border-collapse:collapse; }
+table.data th{
+  font-size:28px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; text-align:left;
+  padding:11px 16px; border-top:3px solid var(--ink); border-bottom:1px solid var(--ink);
+}
+table.data td{ font-size:28px; padding:11px 16px; border-bottom:1px solid var(--line); line-height:1.32; vertical-align:top; }
+table.data tr:last-child td{ border-bottom:none; }
+table.data td.num{ font-variant-numeric:tabular-nums; font-weight:600; white-space:nowrap; }
+table.data tr.hl td{ background:var(--ink); color:#fff; }
+table.data tr.hl td b{ color:#fff; }
+table.data .best{ color:var(--accent-deep); font-weight:800; }
+table.data tr.hl .best{ color:#a9c7e4; }
+
+/* key number — the one place blue leads */
+.bignum{ font-size:76px; font-weight:800; color:var(--accent); line-height:1; letter-spacing:-.02em; }
+.bignum .unit{ font-size:40px; font-weight:700; }
+.pulse.shown{ animation:pulse 600ms var(--ease); }
+@keyframes pulse{ 0%{transform:scale(1)} 45%{transform:scale(1.06)} 100%{transform:scale(1)} }
+
+/* question box — rank by inversion */
+.qbox{ background:var(--ink); color:#fff; padding:32px 40px; font-size:34px; line-height:1.42; }
+.qbox .qlabel{ display:inline-block; font-size:20px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#a9c7e4; margin-bottom:12px; }
+
+/* references — hanging indent, hairline rule */
+ul.refs{ list-style:none; margin:0; padding:0; }
+ul.refs li{
+  position:relative; padding:0 0 8px 38px; text-indent:-38px;
+  font-size:26px; line-height:1.38; margin-bottom:6px; color:var(--ink);
+  border-bottom:1px solid var(--line-soft);
+}
+ul.refs li:last-child{ border-bottom:none; }
+ul.refs li .cite{ font-weight:700; }
+.refsh{ font-size:24px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); margin:0 0 10px; }
+
+/* step motion (deterministic; killed in export, final class states remain) */
+[data-step],[data-until]{ opacity:0; transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+[data-step].shown,[data-until].shown{ opacity:1; }
+[data-step]{ transform:translateY(12px); }
+[data-step].shown{ transform:translateY(0); }
+svg [data-step]{ transform:none; }
+tr[data-step]{ transform:none; }
+
+/* stroke drawing */
+.draw{ stroke-dasharray:1000; stroke-dashoffset:1000; transition:stroke-dashoffset var(--dur-slow) var(--ease) 80ms; }
+.draw.shown{ stroke-dashoffset:0; }
+
+/* growing bars */
+.grow{ transform:scaleY(0); transform-box:fill-box; transform-origin:50% 100%; transition:transform var(--dur-slow) var(--ease); }
+.grow.shown{ transform:scaleY(1); }
+[data-step].shown .draw{ stroke-dashoffset:0; }
+[data-step].shown .grow{ transform:scaleY(1); }
+
+/* placeholder (human-acknowledged, see LOG.md) */
+.placeholder{ color:var(--bad); background:#fdecec; outline:3px dashed var(--bad); padding:6px 12px; display:inline-block; font-weight:600; }
+
+/* diagram text sizing (kept >= 28 px) */
+svg text{ font-family:var(--font); font-variant-numeric:tabular-nums; }
+.svgnote{ font-size:28px; fill:var(--muted); }
+.svglabel{ font-size:30px; font-weight:800; letter-spacing:.04em; fill:var(--ink); }
+.svgitem{ font-size:28px; fill:var(--ink); }
+
+/* bar rows (S16) */
+.barrow{ background:var(--card); border:0; border-top:1px solid var(--line); padding:6px 18px; font-size:28px; line-height:1.35; }
+
+/* compact backup tables (font check exempt via .source wrapper) */
+.tablewrap.source.compact table.data th, .tablewrap.source.compact table.data td{ font-size:24px; padding:9px 12px; }
+.tablewrap.tight table.data th{ padding:4px 16px; }
+.tablewrap.tight table.data td{ padding:4px 16px; }
+
+/* per-slide re-tuning (rounds 4-5, kept) */
+section[data-title="QIAG"] .chip p{ font-size:30px; }
+section[data-title="QIAG"] .chip h2{ font-size:32px; }
+section[data-title="Cases 3+4: outbreaks"] .card{ line-height:1.3; }
+section[data-title="Cases 3+4: outbreaks"] .card .lead{ line-height:1.2; }
+section[data-title="Cases 3+4: outbreaks"] .card li{ margin:6px 0; }
+section[data-title="Limitations"] .chip p{ line-height:1.25; }
+
+/* export: no trailing blank page after the final slide (Chromium break-after quirk) */
+html.export .slide:last-child{ break-after:auto; page-break-after:auto; }
+
+/* S02 — three-gap problem diagram (round 10) */
+#gapmap .kv{ font-size:28px; fill:var(--ink); }
+#gapmap .kvnum{ fill:var(--accent); font-weight:800; }
+#gapmap .kvn{ font-size:28px; font-weight:800; fill:var(--accent); }
+#gapmap .svgitem7{ font-size:28px; font-weight:700; fill:var(--ink); }
+
+/* staggered sub-reveals inside a region (every stagger ends <= 800 ms) */
+.svfade{ opacity:0; transition:opacity 150ms var(--ease); }
+[data-step].shown .svfade{ opacity:1; }
+.svfade.d150{ transition-delay:150ms; }
+.svfade.d300{ transition-delay:300ms; }
+.svfade.d350{ transition-delay:350ms; }
+.svfade.d550{ transition-delay:550ms; }
+.svfade.d600{ transition-delay:600ms; }
+
+/* second stroke draw: shorter and delayed (border rule leads, crossing arc follows) */
+.draw2{ stroke-dasharray:1000; stroke-dashoffset:1000; transition:stroke-dashoffset 450ms var(--ease) 200ms; }
+[data-step].shown .draw2{ stroke-dashoffset:0; }
+
+/* pulse on SVG text: scale from the glyph box, not the user-space origin (also fixes S10) */
+svg .pulse.shown{ transform-box:fill-box; transform-origin:center; }
+
+/* S02 step 4: focus falls to the who-is-affected strip; the diagram steps back.
+   Export (PDF) always shows the complete, undimmed final state. */
+section[data-title="Problem"][data-current="4"] #gapmap{ opacity:.45; transition:opacity var(--dur) var(--ease); }
+html.export section[data-title="Problem"] #gapmap{ opacity:1; }
+
+/* Evidence color squares (round 11) — replace the text badges: one small color-coded
+   square next to the claim; S08 (Case overview) is the single slide that explains the
+   coding. Palette unchanged (colorblind-safe): doc blue / prop amber / proj slate. */
+.sq{ display:inline-block; width:16px; height:16px; margin:0 10px 0 4px; vertical-align:-1px; }
+.sq.doc{ background:var(--doc); }
+.sq.prop{ background:var(--prop); }
+.sq.proj{ background:var(--proj); }
+.sq.lg{ width:22px; height:22px; margin:0 10px 0 0; vertical-align:-4px; }
+
+/* S01 — live-deck QR (github.io): absolute bottom-right stamp, above the footer */
+section[data-title="Title"] .qrblock{
+  position:absolute; right:72px; bottom:74px;
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+}
+section[data-title="Title"] .qr{ background:#fff; border:1px solid var(--line); padding:4px; }
+section[data-title="Title"] .front-meta{ padding-right:170px; }
